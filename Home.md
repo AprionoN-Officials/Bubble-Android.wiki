@@ -15,6 +15,15 @@
 
 ---
 
+## 🗺️ Future Plan
+
+- [x] **Update UI** — Material You Expressive 7-tab redesign, live previews, True AMOLED Black & Dynamic Color *(idea contributed by [Ardyan (@kouzen-neo)](https://github.com/kouzen-neo))*.
+- [x] **Uncensored & Multi-Engine Visual Search** — Multi-engine visual search, custom search delay, built-in browser AdBlocker, and [Custom Search Engines](Custom-Search-Engines).
+- [x] **Full-Screen Selection & Smart Link Detection** — Adjustable full-screen selection and enhanced `X.com` / URL detection.
+- ~~**Simple ChatBot AI**~~ — *Canceled to keep Bubble lightweight and privacy-first; may be explored separately in the future.*
+
+---
+
 ## 📚 Wiki Navigation / Daftar Panduan
 
 | Page / Halaman | What You'll Learn / Ringkasan Isi |
@@ -56,3 +65,9 @@
 - **Full-Screen Selection (`Full Screen`):** Expand the selection frame to full screen in 1 tap while keeping corners and edges freely adjustable before scanning.
 - **Custom Delay & Built-In Browser AdBlocker:** Pick `1s / 2s / 5s / 7s / 10s / Custom` search delay, block ads locally inside Bubble's built-in visual search browser, and return directly to your active app when closing it.
 - **100% Free & Privacy-First:** Zero ads, zero accounts, zero paywalls, zero trackers, and **no `QUERY_ALL_PACKAGES` or `REQUEST_INSTALL_PACKAGES`** permissions.
+
+---
+
+## 🙌 Contributors / Kontributor
+
+- **[Ardyan (@kouzen-neo)](https://github.com/kouzen-neo)** — Contributed the idea to update Bubble's UI to **Material You Expressive** *(pemberi ide pembaruan antarmuka ke Material You Expressive)*.
