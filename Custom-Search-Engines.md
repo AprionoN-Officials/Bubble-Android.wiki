@@ -19,7 +19,9 @@ Bubble lets you add your own **Visual (Image) Search Engines** and **Selected-Te
 ## 2. Custom Visual (Image) Search Engines
 
 ### Method A — Web Visual Search (`https://...`)
-Leave the **Android Package** field blank and enter a valid `http://` or `https://` URL that accepts image file uploads. Bubble optimizes your cropped image according to your **Image Quality Preset** (*Original / Balanced / Data Saver*) and opens the site inside Bubble's built-in AdBlocking WebView (or your external browser if enabled).
+Leave the **Android Package** field blank and enter a valid `http://` or `https://` URL that accepts image file uploads. Bubble optimizes your cropped image according to your **Image Quality Preset** (*Original / Balanced / Data Saver*) and opens the site inside Bubble's built-in AdBlocking WebView, **Firefox / Brave Custom Tabs**, or your external system browser.
+
+> **Tip (v1.2.0):** All custom visual and text search engines are automatically included when you export a local backup via **More → Export (`.json`)**.
 
 | Field | Requirement | Example |
 | :--- | :--- | :--- |

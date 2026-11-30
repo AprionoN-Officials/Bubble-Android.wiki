@@ -1,24 +1,24 @@
-# ✨ Features Guide (Bubble v1.1.1)
+# ✨ Features Guide (Bubble v1.2.0)
 
-All screenshots and GIFs on this page are authentic captures from **Bubble Android v1.1.1** running on **Android 14 (Pixel 6)**. Higher-resolution `720×1600 @ 30 FPS` MP4 clips are available in [`docs/assets/v1.1/videos/`](https://github.com/AprionoN-Officials/Bubble-Android/tree/main/docs/assets/v1.1/videos).
+All v1.2.0 screenshots and GIFs on this page are authentic captures from **Bubble Android v1.2.0** (`versionCode = 18`) running on **Infinix Hot 40 Pro (Android 13)** alongside Android 14 visual search/panel demos. High-clarity MP4 clips are available in [`docs/assets/v1.2/videos/`](https://github.com/AprionoN-Officials/Bubble-Android/tree/main/docs/assets/v1.2/videos) and the full visual guide is at [`docs/v1.2-Feature-Documentation.md`](https://github.com/AprionoN-Officials/Bubble-Android/blob/main/docs/v1.2-Feature-Documentation.md).
 
 ---
 
-## 1. Material 3 Expressive 7-Tab Hub
+## 1. Material 3 Expressive 8-Tab Hub & Dedicated `Detection` Tab
 
-Bubble v1.1.1 organizes all settings into **7 top scrollable segments** without a bottom navigation bar: **General**, **Translation**, **Search**, **Selection**, **Panel**, **Appearance**, and **More**.
+Bubble v1.2.0 expands the scrollable top navigation bar to **8 segments** without a bottom navigation bar: **General**, **Translation**, **Search**, **Detection**, **Selection**, **Panel**, **Appearance**, and **More** — complete with cumulative `NEW` pills after version updates.
 
 <table>
   <tr>
     <td width="40%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/01-tabs-navigation.gif" alt="7-Tab Navigation" width="240" /><br />
-      <sub>7-tab top navigation with preserved scroll state</sub>
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/previews/01-v12-8tabs-and-detection.gif" alt="8-Tab Navigation and Detection Tab" width="240" /><br />
+      <sub>8-tab navigation &amp; dedicated Detection tab (v1.2.0)</sub>
     </td>
     <td width="60%" valign="top">
       <ul>
         <li><b>Real-time status card:</b> View Default Assistant, Accessibility, Capture mode, Visual Search readiness, offline language count, and overlay permission in <b>General</b>.</li>
-        <li><b>Core toggles upfront:</b> Switch App Interface Language (System / English / Indonesia), Default Action Mode, Auto-Scan QR, and Auto-Detect Links directly in <b>General</b>.</li>
-        <li><b>Live interactive previews:</b> Selection shapes, Action Panel layout, and Themes update live right inside settings.</li>
+        <li><b>Dedicated <code>Detection</code> tab:</b> Configure Auto-Scan QR, Smart Links, Email &amp; Phone detection, offline Unit/Temperature conversion, and offline-first Currency conversion cleanly in one place.</li>
+        <li><b>Live interactive previews:</b> Selection shapes, Action Panel layout, Translation pipeline, and Themes update live right inside settings.</li>
       </ul>
     </td>
   </tr>
@@ -26,31 +26,59 @@ Bubble v1.1.1 organizes all settings into **7 top scrollable segments** without 
 
 ---
 
-## 2. Live On-Screen Translation & Offline Models
+## 2. Seamless Adaptive In-Place Translation, 3-Engine OCR & Neural NMT (ONNX)
 
-Translate text directly over any app, game, article, or image—offline once language packs are downloaded.
+Translate text directly over any app, manga, game, article, or image—offline once language packs are downloaded.
 
 <table>
   <tr>
-    <td width="40%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/07-overlay-live-translation.gif" alt="Live Translation EN to ID" width="240" /><br />
-      <sub>Live EN → ID translation &amp; Original ↔ Translated toggle</sub>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/previews/05-v12-live-overlay-adaptive-translation.gif" alt="Seamless Adaptive In-Place Translation" width="230" /><br />
+      <sub>Adaptive In-Place Overlay (WCAG 4.5:1) &amp; Original toggle</sub>
     </td>
-    <td width="60%" valign="top">
-      <ul>
-        <li><b>31 downloadable ML Kit languages:</b> Download only the languages you need (~30 MB each) and reclaim storage with <b>Delete Unused Models</b>.</li>
-        <li><b>Quality Modes:</b> <b>Fast</b> (lowest latency), <b>Accurate</b> (OCR contrast preprocessing), and <b>Natural</b> (full context cleanup).</li>
-        <li><b>Context Reconstruction Profiles:</b> <b>General</b>, <b>Literal</b>, <b>Natural</b>, and <b>Manga / Game</b> (merges speech bubbles, handles vertical CJK right-to-left columns, and fixes hyphenated line breaks).</li>
-        <li><b>Custom Tesseract 5 OCR:</b> Import local <code>.traineddata</code> files or quick-download 10 official <code>tessdata_fast</code> packs.</li>
-        <li><b>Clean reading view:</b> Bottom controls automatically hide when translated overlays appear; tap <b>Original</b>, <b>Copy</b>, or <b>Menu</b> from the top bar.</li>
-      </ul>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/previews/02-v12-offline-ocr-neural-nmt.gif" alt="Offline Languages, 3-Engine OCR and Neural NMT Manager" width="230" /><br />
+      <sub>ML Kit, Tesseract 5, PaddleOCR ONNX &amp; Opus-MT Neural NMT</sub>
     </td>
   </tr>
 </table>
 
+- **Seamless Adaptive Overlay (`#7`):** Samples real median and vertical-gradient background pixels behind every text block and selects high-contrast text (`WCAG 4.5:1`) with `StaticLayout` auto-fitting so translations blend naturally into light cards, dark cards, and colored pills.
+- **3-Engine Hybrid OCR (`#9`):**
+  - **ML Kit Multi-Script (Default, Unbundled):** Automatically cascades across **Latin, Japanese (`日本語`), Korean (`한국어`), and Chinese (`中文`)**.
+  - **PaddleOCR Mobile (`PP-OCRv4` ONNX):** Optional downloadable packs (5 packs + custom `.onnx`/`.txt` import) tuned for stylized game/comic text.
+  - **Tesseract 5 (`.traineddata`):** Permanently built-in with one-tap `tessdata_fast` downloads and local file import.
+- **Dual Offline Translators (`#10`, `#13`):**
+  - **ML Kit On-Device Translation:** 59 offline languages (~30 MB each) with a **Model Download Confirmation Guard** before downloading missing packs.
+  - **Optional Neural NMT (`Opus-MT INT8 ONNX`):** 8 quantized neural packs with pure-Kotlin SentencePiece `UnigramTokenizer`, automatic offline **English Pivot** (`JA → EN → ID`), and transparent ML Kit fallback.
+
 ---
 
-## 3. Multi-Engine Visual Search, Custom Delay & Built-In Browser AdBlocker
+## 3. Strict Inside-Selection Smart Detection, Auto QR & Unified `All (N) ▾` Popup
+
+Every passive detector reads **strictly inside your active selection frame** at high cropped resolution—never leaking content outside your selection unless you explicitly tap **Full Screen**.
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/previews/06-v12-live-overlay-smart-detection-popup.gif" alt="QR Auto-Scan, Smart Detection All Popup and Scoped Select Text" width="230" /><br />
+      <sub>Auto QR → Unified <code>All (7) ▾</code> popup &amp; Scoped Select Text</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/screenshots/17c-overlay-smart-detection-all-popup.png" alt="Unified Material 3 Expressive All Detected Items Popup" width="230" /><br />
+      <sub>All Detected (7): Stitched URL, Email, Phone, 72°F → 22.2°C, Currency</sub>
+    </td>
+  </tr>
+</table>
+
+- **Auto-Scan QR (`QrCodeScanner` / `QrCodeParser`):** Prioritizes Indonesian **QRIS (EMVCo TLV)**, PayNow, DuitNow, PromptPay, UPI, **Wi-Fi QR** (1-tap Android 11+ connect), URLs, and vCards inside the selection.
+- **Multi-Line Wrapped URL Stitching & OCR Repair:** Reassembles long URLs split across wrapped lines and repairs common OCR spacing glitches around schemes, dots, slashes, and `@` in emails.
+- **Unified `All (N) ▾` Popup:** Dismissing the QR card (or selecting a non-QR region) displays detected items with a solid Material 3 Expressive **`All (N) ▾`** popup featuring live category filter chips (**All / Links / Email / Phone / Units / Currency**), per-row **Copy**, and **Copy All**.
+- **Exact Offline Units & Offline-First Currency:** Instant local conversion for `°C/°F/K`, `km/mi`, `cm/in`, `kg/lb`, `mph/km/h`, `L/gal`, and 25+ currencies using bundled + cached local rates (never making network calls inside the overlay).
+
+---
+
+## 4. Multi-Engine Visual Search, Custom Delay, Firefox/Brave Custom Tabs & AdBlocker
 
 Crop any object, illustration, or product on screen and run reverse image search across 7 built-in engines or your own custom engines.
 
@@ -67,73 +95,26 @@ Crop any object, illustration, or product on screen and run reverse image search
   </tr>
 </table>
 
-- **Built-in Engines:** **Google Lens**, **Yandex Images**, **TinEye**, **Bing Visual Search**, **SauceNAO**, **trace.moe**, and Android **Open With**.
-- **Custom Search Delay:** Select `1s`, `2s`, `5s`, `7s`, `10s`, or enter any custom number of seconds before auto-launching search after releasing a selection. Touching any handle cancels the timer immediately.
-- **Built-In Browser AdBlocker:** Locally blocks ad networks and intrusive popups inside Bubble's built-in visual search WebView (`VisualSearchWebActivity`) without breaking image uploads.
-- **Clean Return Flow:** Closing Bubble's built-in visual search browser returns you directly to the app you were using instead of pulling you back into Bubble's settings dashboard.
-- **Image Optimization:** Pick **Original**, **Balanced**, or **Data Saver** presets, max resolution, compression quality, and output format (`Auto / PNG / JPEG / WebP`).
+- **7 Built-in Engines + Custom Engines:** Google Lens, Yandex Images, TinEye, Bing Visual Search, SauceNAO, trace.moe, and Android *Open With* ([Custom Search Engines](Custom-Search-Engines)).
+- **Browser Compatibility:** Supports **Firefox / Brave Custom Tabs**, System Default Browser, or Bubble's built-in AdBlocking WebView (`VisualSearchWebActivity`) that returns directly to your active app when closed.
 
 ---
 
-## 4. Full-Screen Selection (`Full Screen`) & 5 Selection Shapes
+## 5. Scoped Select Text, Safe Mode App Picker & Privacy-Safe Diagnostics
 
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/06-overlay-fullscreen-selection.gif" alt="Full Screen Selection" width="230" /><br />
-      <sub>One-tap Full Screen selection (still adjustable before scanning)</sub>
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/previews/03-v12-safemode-picker-diagnostics.gif" alt="Safe Mode Installed Apps Picker and Diagnostic Logs" width="230" /><br />
+      <sub>Searchable Safe Mode App Picker &amp; Privacy-Safe Diagnostic Logs</sub>
     </td>
     <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/03-selection-shapes-preview.gif" alt="Selection Shapes" width="230" /><br />
-      <sub>5 shapes &amp; 4 border styles with live preview</sub>
+      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.2/screenshots/18-overlay-scoped-select-text.png" alt="Scoped Select Text" width="230" /><br />
+      <sub>Scoped Select Text with cyan-highlighted clickable URLs</sub>
     </td>
   </tr>
 </table>
 
-- **Full-Screen Selection (`Full Screen`):** Expands the selection box to cover the entire screen **without** immediately firing a scan—so you can fine-tune edges or corners first and then tap Translate, Search Image, or Select Text.
-- **5 Selection Shapes:** **Rectangle**, **Rounded**, **Ellipse**, **Freeform** (Bezier-smoothed lasso), and **Custom Curved**.
-- **4 Border Styles:** **Solid**, **Dashed**, **Dotted**, and **Dash-Dot**, with unified non-rectangular masking shared across OCR and Visual Search.
-
----
-
-## 5. Smart Link Detection (`X.com` / URLs) & Automatic QR Scanner
-
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/08-overlay-smart-link-xcom.gif" alt="Smart Link X.com" width="230" /><br />
-      <sub>Detects X.com &amp; web links with Open / Copy quick card</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/10-overlay-auto-qr-scan.gif" alt="Auto QR Scanner" width="230" /><br />
-      <sub>Automatic QRIS / Wi-Fi / URL QR code scanner</sub>
-    </td>
-  </tr>
-</table>
-
-- **Smart Link Detection (`ScreenLinkDetector`):** Automatically detects `http://`/`https://` URLs and public domains including **`X.com`** and **`fb.watch`** across apps like Facebook and Chrome, displaying a non-blocking **"Link found. Open link?"** quick card (**Open Link** / **Copy Link**).
-- **Automatic QR Scanner:** Automatically scans QR codes on screen via unbundled ML Kit Barcode Scanning without opening Google Lens:
-  - **Payment QR:** Indonesian **QRIS (EMVCo TLV)**, PayNow, DuitNow, PromptPay, UPI, and e-Wallet URIs (with installed payment app picker, *Open With*, or *Save QR* to `Pictures/BubbleQR`).
-  - **Wi-Fi QR:** 1-tap Android 11+ connect (`ACTION_WIFI_ADD_NETWORKS`) + password copy.
-  - **URLs, Contacts (vCard/MECARD), Email, Phone, SMS & Plain Text.**
-- **Priority Rule:** QR code cards always take priority over link cards so quick cards never overlap.
-
----
-
-## 6. Full-Screen Select Text Mode
-
-<table>
-  <tr>
-    <td width="40%" align="center">
-      <img src="https://raw.githubusercontent.com/AprionoN-Officials/Bubble-Android/main/docs/assets/v1.1/previews/11-overlay-select-text.gif" alt="Full Screen Select Text" width="240" /><br />
-      <sub>Tap-to-select across 41 detected text blocks on Android 14</sub>
-    </td>
-    <td width="60%" valign="top">
-      <ul>
-        <li><b>Copy from anywhere:</b> Extract text from images, posters, games, or restricted app views without opening Google Lens.</li>
-        <li><b>Tap individual blocks or Select All:</b> Instantly <b>Copy</b>, <b>Translate</b>, or <b>Web Search</b> your selection.</li>
-        <li><b>Link-aware highlighting:</b> Detected URLs inside Select Text are visually highlighted and clickable, turning <b>Web Search</b> into <b>Open Link</b> and offering <b>Copy Link</b>.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+- **Scoped Select Text:** Extracts text strictly inside your selection frame (with auto-hiding empty action bar until text is tapped), highlights URLs in cyan for 1-tap **Copy Link** / **Open Link**, and skips password fields.
+- **Safe Mode Installed Apps Picker:** Real-time searchable picker with real app icons (using standard `ACTION_MAIN` + `CATEGORY_LAUNCHER` `<queries>`, zero `QUERY_ALL_PACKAGES`).
+- **Local JSON Settings Backup (SAF) & Privacy-Safe Diagnostics:** Export/restore all settings to local `.json` without cloud or storage permissions, and inspect technical-only logs (zero screen text or images).
